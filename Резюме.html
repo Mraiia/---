@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме - Марія Караван</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Trebuchet MS', sans-serif; /* Основний шрифт із запасним варіантом */
+            transition: background 0.3s, color 0.3s;
+        }
+        body.light {
+            background: linear-gradient(135deg, #FAF0E6, #F5E8C7); /* Світлий фон із градієнтом */
+            color: #000000; /* Чорний текст */
+        }
+        body.dark {
+            background: linear-gradient(135deg, #2F4F4F, #3A5F5F); /* Темний фон із градієнтом */
+            color: #FFFFFF; /* Білий текст поза блоками */
+        }
+        .navbar {
+            background: #E0FFFF; /* Світлий блок у світлій темі */
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            color: #000000; /* Чорний текст для верхньої панелі */
+        }
+        .navbar.dark {
+            background: #B0C4DE; /* Темний блок у темній темі */
+            color: #000000; /* Чорний текст */
+        }
+        .navbar a {
+            position: relative;
+            padding-bottom: 0.25rem;
+            transition: transform 0.3s ease;
+            color: inherit;
+        }
+        .navbar a:hover {
+            transform: scale(1.1);
+            color: #4b5563; /* Темно-сірий колір при наведенні */
+        }
+        .card {
+            background: #E0FFFF; /* Світлий блок у світлій темі */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: #000000; /* Чорний текст */
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        .card.dark {
+            background: #B0C4DE; /* Темний блок у темній темі */
+            color: #000000; /* Чорний текст */
+        }
+        .card-content {
+            color: inherit; /* Успадковує колір від .card */
+        }
+        .skill-block {
+            transition: transform 0.3s ease;
+            color: #000000; /* Чорний текст */
+        }
+        .skill-block.dark {
+            color: #000000; /* Чорний текст */
+        }
+        .skill-block h3, .skill-block p {
+            color: inherit; /* Успадковує колір від .skill-block */
+        }
+        .contact-info, .contact-info p, .contact-info a, .contact-info h1 {
+            color: #000000; /* Чорний текст для контактної інформації */
+        }
+        @media (max-width: 640px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .profile-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Темна/Світла тема -->
+    <button id="themeToggle" class="fixed top-4 right-4 bg-gray-700 text-white p-2 rounded-full z-20">Перемкнути тему</button>
+
+    <!-- Навігаційне меню -->
+    <nav class="navbar sticky top-0 z-10 p-4 shadow-lg">
+        <div class="container mx-auto flex justify-center gap-6 text-gray-800 font-medium">
+            <a href="#profile" class="hover:text-blue-600">Про мене</a>
+            <a href="#education" class="hover:text-blue-600">Освіта</a>
+            <a href="#skills" class="hover:text-blue-600">Навички (Програмування)</a>
+            <a href="#work-skills" class="hover:text-blue-600">Навички</a>
+            <a href="#experience" class="hover:text-blue-600">Досвід</a>
+        </div>
+    </nav>
+
+    <!-- Контактна інформація -->
+    <div class="container mx-auto p-6 mb-12 bg-white dark:bg-gray-700 rounded-lg shadow-md">
+        <div class="contact-info flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-4xl font-bold card-content">Марія Караван</h1>
+                <p class="card-content"><i class="fas fa-map-marker-alt mr-2"></i>Проживаю в Німеччині, народилася в Україні</p>
+            </div>
+            <div class="flex gap-4">
+                <p class="card-content"><i class="fas fa-envelope mr-2"></i><a href="mailto:karavansha24@gmail.com" class="text-blue-500 hover:underline">karavansha24@gmail.com</a></p>
+                <p class="card-content"><i class="fab fa-telegram-plane mr-2"></i><a href="https://t.me/mariakaravan" class="text-blue-500 hover:underline">t.me/mariakaravan</a></p>
+                <p class="card-content"><i class="fab fa-github mr-2"></i><a href="https://github.com/Mraiia" class="text-blue-500 hover:underline">github.com/Mraiia</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основний контейнер -->
+    <div class="container mx-auto p-6 flex-1">
+        <!-- Профіль -->
+        <section id="profile" class="mb-12">
+            <div class="profile-container flex flex-col md:flex-row items-center gap-8">
+                <img src="2025-10-15 19.51.28.jpg" alt="Фото Марії Караван" class="w-64 h-64 rounded-lg object-cover shadow-lg border-4 border-blue-500">
+                <div class="card p-6 rounded-lg shadow-md flex-1">
+                    <h2 class="text-2xl font-semibold mb-4 card-content">Про мене</h2>
+                    <p class="card-content">Я студентка спеціальності «Інженерія програмного забезпечення», активно розвиваюся у сфері програмування та створення програмних продуктів. Моя мета — створювати якісні та інноваційні рішення, поєднуючи технічні навички з креативним підходом.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Освіта -->
+        <section id="education" class="mb-12">
+            <h2 class="text-3xl font-semibold mb-4 card-content"><i class="fas fa-graduation-cap mr-2"></i>Освіта</h2>
+            <div class="card p-6 rounded-lg shadow-md">
+                <h3 class="card-content text-xl font-medium">Херсонський державний університет</h3>
+                <p class="card-content">2021 – теперішній час</p>
+                <p class="card-content">Спеціальність: Інженерія програмного забезпечення (3 курс)</p>
+            </div>
+        </section>
+
+        <!-- Навички (Програмування) -->
+        <section id="skills" class="mb-12">
+            <h2 class="text-3xl font-semibold mb-4 card-content"><i class="fas fa-code mr-2"></i>Навички (Програмування)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Swift</h3>
+                    <p><i class="fab fa-swift mr-2 text-orange-500"></i>Основна мова для мобільної розробки</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Python</h3>
+                    <p><i class="fab fa-python mr-2 text-blue-500"></i>Загальна розробка та скрипти</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">C++</h3>
+                    <p><i class="fas fa-code mr-2 text-red-500"></i>Алгоритми та структури даних</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">JavaScript</h3>
+                    <p><i class="fab fa-js mr-2 text-yellow-500"></i>Основи веб-розробки</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">MySQL</h3>
+                    <p><i class="fas fa-database mr-2 text-green-500"></i>Бази даних та SQL-запити</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">UML</h3>
+                    <p><i class="fas fa-file-alt mr-2 text-blue-500"></i>Проєктування та документація</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">iOS</h3>
+                    <p><i class="fas fa-mobile-alt mr-2 text-purple-500"></i>Базові додатки (Swift, Xcode)</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Мови</h3>
+                    <p><i class="fas fa-globe mr-2 text-blue-500"></i>Українська, Англійська (A2), Німецька (B2-C1)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Досвід -->
+        <section id="experience" class="mb-12">
+            <h2 class="text-3xl font-semibold mb-4 card-content"><i class="fas fa-briefcase mr-2"></i>Досвід</h2>
+            <div class="card p-6 rounded-lg shadow-md">
+                <h3 class="card-content text-lg font-medium">Викладач (репетитор німецької мови)</h3>
+                <p class="card-content">2023 р. – теперішній час</p>
+            </div>
+        </section>
+
+        <!-- Навички -->
+        <section id="work-skills" class="mb-12">
+            <h2 class="text-3xl font-semibold mb-4 card-content"><i class="fas fa-briefcase mr-2"></i>Навички</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Комунікабельність</h3>
+                    <p><i class="fas fa-users mr-2 text-blue-500"></i>Пояснення складних тем просто</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Організованість</h3>
+                    <p><i class="fas fa-check mr-2 text-green-500"></i>Відповідальність</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Планування</h3>
+                    <p><i class="fas fa-calendar mr-2 text-purple-500"></i>Організація навчального процесу</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Цифрові технології</h3>
+                    <p><i class="fas fa-laptop mr-2 text-yellow-500"></i>Google Classroom, Canva, Quizlet</p>
+                </div>
+                <div class="card p-4 rounded-lg shadow-md skill-block">
+                    <h3 class="text-lg font-medium mb-2">Міжособистісне спілкування</h3>
+                    <p><i class="fas fa-comments mr-2 text-red-500"></i>Розвиток навичок</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Темна/Світла тема
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const navbar = document.querySelector('.navbar');
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark')) {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                navbar.classList.remove('dark');
+            } else {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                navbar.classList.add('dark');
+            }
+            // Оновлюємо клас .dark для всіх .card та .skill-block
+            document.querySelectorAll('.card').forEach(card => {
+                if (body.classList.contains('dark')) {
+                    card.classList.add('dark');
+                } else {
+                    card.classList.remove('dark');
+                }
+            });
+            document.querySelectorAll('.skill-block').forEach(skill => {
+                if (body.classList.contains('dark')) {
+                    skill.classList.add('dark');
+                } else {
+                    skill.classList.remove('dark');
+                }
+            });
+        });
+
+        // Плавна прокрутка
+        document.querySelectorAll('.navbar a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
